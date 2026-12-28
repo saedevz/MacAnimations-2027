@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacAnimations 2027</title>
+<meta name="description" content="A boot animation, live wallpapers, a charger animation and a goodnight for your Mac. Free and open source.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="MacAnimations 2027">
+<meta property="og:description" content="A boot animation, live wallpapers, a charger animation and a goodnight for your Mac.">
+<meta property="og:image" content="https://macanimations-2027.vercel.app/media/overview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M38 6a27 27 0 1 0 20 38A23 23 0 0 1 38 6z' fill='%23f2c98a'/%3E%3C/svg%3E">
+<link rel="preload" href="media/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#install">Skip to install</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <a href="#top">MacAnimations 2027</a>
+  <nav><a href="#wallpapers">Wallpapers</a><a href="#install">Install</a><a href="https://github.com/saedevz/MacAnimations-2027">GitHub</a></nav>
+</header>
+<main>
+  <section id="top" class="hero">
+    <div class="copy">
+      <h1>MacAnimations <span>2027</span></h1>
+      <p class="lead">Macs start up, charge and shut down without a word. This makes each one worth watching.</p>
+      <p class="row"><a class="button" href="#install">Install it</a><button class="quiet" id="playTop">Play the boot animation</button></p>
+      <p class="fine">Free and open source, for macOS 15 or later.</p>
+    </div>
+    <p class="hint" id="hint">Scroll to start the Mac</p>
+  </section>
+
+  <section id="boot" class="run boot" aria-labelledby="bootTitle">
+    <div class="stage">
+      <h2 id="bootTitle" class="vh">The boot animation</h2>
+      <form class="who" id="who" autocomplete="off">
+        <p>It greets you by name after every restart. Try yours.</p>
+        <div class="row"><label class="vh" for="name">Your first name</label><input id="name" maxlength="16" placeholder="Your first name" spellcheck="false"><button class="button" type="submit">Play with sound</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="wallpapers" class="run walls" aria-labelledby="wallTitle">
+    <div class="stage">
+      <div class="copy"><h2 id="wallTitle">Six wallpapers that move with you</h2><p>They run live behind your icons. Move through the sparks and they scatter.</p></div>
+      <div class="scenes" role="radiogroup" aria-label="Wallpaper" id="scenes"></div>
+    </div>
+  </section>
+
+  <section id="charger" class="run charger" aria-labelledby="chargeTitle">
+    <div class="stage"><div class="copy">
+      <h2 id="chargeTitle">Plug in, and the circle fills to your charge</h2>
+      <p>It takes three seconds and never gets in the way of what you’re typing.</p>
+      <label class="level" for="level"><span>Battery level</span><output id="levelOut" for="level">73%</output></label>
+      <input id="level" type="range" min="1" max="100" value="73">
+      <button class="button" id="plug" aria-pressed="false">Plug in</button>
+    </div></div>
+  </section>
+
+  <section id="goodnight" class="run night" aria-labelledby="nightTitle">
+    <div class="stage"><div class="copy" id="nightCopy"><h2 id="nightTitle">Goodnight runs it all backwards</h2><p>Choose Shut Down, Restart or Hibernate. Keep scrolling, and the moon goes out.</p></div></div>
+  </section>
+
+  <section id="install" class="install" aria-labelledby="installTitle">
+    <h2 id="installTitle">Put it on your Mac</h2>
+    <fieldset id="parts"><legend>What do you want?</legend>
+      <label><input type="radio" name="part" value="" checked><span>Everything</span></label>
+      <label><input type="radio" name="part" value="boot"><span>Boot animation</span></label>
+      <label><input type="radio" name="part" value="wallpaper"><span>Wallpapers and charger</span></label>
+      <label><input type="radio" name="part" value="goodnight"><span>Goodnight</span></label>
+    </fieldset>
+    <p class="step">Open Terminal, paste this, and press Return.</p>
+    <div class="command"><code id="cmd">curl -fsSL https://macanimations-2027.vercel.app/get.sh | bash</code><button class="button" id="copy">Copy</button></div>
+    <p class="fine" id="copied" role="status"></p>
+    <div class="facts">
+      <div><h3>What the command does</h3><p>It downloads the apps from this site, checks the file is intact, and puts them in your own user folder. It needs no password and changes no system files. You can <a href="get.sh">read the script</a> first.</p></div>
+      <div><h3>Build it yourself</h3><p>Prefer to compile it? <a href="downloads/MacAnimations-2027-source.zip" download>Download the source</a>, open Terminal in its folder, and run <code>bash build.sh</code>, then <code>bash install.sh</code>. You need Apple’s free command line tools.</p></div>
+      <div><h3>Remove it</h3><p>One command takes it all off again:</p><p><code class="block">curl -fsSL https://macanimations-2027.vercel.app/uninstall.sh | bash</code></p></div>
+      <div><h3>Before you install</h3><p>It was made and tested on an Intel MacBook Pro. The Apple silicon version is included but hasn’t been tried on a real one yet, so <a href="https://github.com/saedevz/MacAnimations-2027/issues">tell us how it goes</a>. The apps aren’t notarized by Apple. Hibernate is normal macOS sleep, so save your work first.</p></div>
+    </div>
+  </section>
+</main>
+<footer><p>MacAnimations 2027 is free under the MIT license. It isn’t made by or connected to Apple.</p><p><a href="https://github.com/saedevz/MacAnimations-2027">Source on GitHub</a></p></footer>
+<div id="show" hidden><button class="quiet" id="stop">Stop</button></div>
+<script type="module" src="site.js"></script>
+</body>
+</html>
